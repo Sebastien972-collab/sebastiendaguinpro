@@ -92,6 +92,18 @@ jobs:
             } finally { await browser.close(); }
           })().catch(error => {console.error(error);process.exit(1);});
           JS
+      - name: Lire les aperçus de la page
+        run: |
+          python3 - <<'PY'
+          import base64, io
+          from PIL import Image
+          for width in [1440,390]:
+              image = Image.open(f'portfolio-{width}.png').convert('RGB')
+              image.thumbnail((1050, 900))
+              out = io.BytesIO()
+              image.save(out, format='JPEG', optimize=True, quality=77)
+              print(f"PORTFOLIO_{width} " + base64.b64encode(out.getvalue()).decode('ascii'))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: apercus-portfolio
