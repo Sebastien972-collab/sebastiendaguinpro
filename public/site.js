@@ -85,34 +85,59 @@
     });
   });
 
-  // Formgong form: thanks only when Formgong answers success: true. Forms without a status line
-  // (for example the one the Formgong WordPress plugin draws) keep their own behaviour.
-  $$('form[action^="https://formgong.com/submit"]').forEach(function (form) {
-    var status = $("[data-status]", form);
-    if (!status) return;
-    var button = $('button[type="submit"]', form), label = $("[data-send-label]", form), sendText = label ? label.textContent : "";
-    var say = function (text, bad) { status.textContent = text; status.classList.toggle("err", !!bad); };
-    form.addEventListener("submit", function (event) {
+  const draftForm = $("form[data-draft-status]");
+  if (draftForm) {
+    draftForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (button) button.disabled = true; if (label) label.textContent = "Sending…"; say("");
-      var nameField = form.elements.namedItem("name");
-      var first = ((nameField && nameField.value) || "").trim().split(/\s+/)[0];
-      fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
-        .then(function (res) { return res.json().catch(function () { return null; }); })
-        .then(function (result) {
-          if (result && result.success === true) {
-            var n = $("[data-name]", form); if (n) n.textContent = first || "there";
-            form.reset();
-            form.classList.add("is-sent");
-            var thanks = $(".thanks", form); if (thanks) thanks.focus();
-          } else {
-            say((result && result.message) || "Could not send. Please try again.", true);
-          }
-        })
-        .catch(function () { say("Could not send. Check your connection and try again.", true); })
-        .then(function () { if (button) button.disabled = false; if (label) label.textContent = sendText; });
+      const fields = new FormData(draftForm);
+      const subject = [fields.get("subject"), fields.get("service")].filter(Boolean).join(" — ");
+      const signature = ["name", "email", "phone"].map(function (field) {
+        return fields.get(field).trim();
+      }).filter(Boolean).join("\r\n");
+      const message = fields.get("message").trim().replace(/\r?\n/g, "\r\n");
+      const body = [message, signature].filter(Boolean).join("\r\n\r\n");
+      const draftUrl = draftForm.action + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      $("[data-status]", draftForm).textContent = draftForm.dataset.draftStatus;
+      window.location.assign(draftUrl);
     });
-    var again = $("[data-again]", form);
-    if (again) again.addEventListener("click", function () { form.classList.remove("is-sent"); say(""); if (form.elements.namedItem("name")) form.elements.namedItem("name").focus(); });
-  });
+  }
+
+  const sendForm = $("form[data-sending]");
+  if (sendForm) {
+    const status = $("[data-status]", sendForm);
+    const button = $('button[type="submit"]', sendForm);
+    const label = $("[data-send-label]", sendForm);
+    const sendText = label.textContent;
+    sendForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      label.textContent = sendForm.dataset.sending;
+      status.textContent = "";
+      status.classList.remove("err");
+      try {
+        const fields = new FormData(sendForm);
+        const response = await fetch(sendForm.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: fields
+        });
+        if (!response.ok || (await response.json()).success !== true) throw new Error();
+        $("[data-name]", sendForm).textContent = fields.get("name").trim().split(/\s+/)[0];
+        sendForm.reset();
+        sendForm.classList.add("is-sent");
+        $(".thanks", sendForm).focus();
+      } catch {
+        status.textContent = sendForm.dataset.sendError;
+        status.classList.add("err");
+      } finally {
+        button.disabled = false;
+        label.textContent = sendText;
+      }
+    });
+    $("[data-again]", sendForm).addEventListener("click", function () {
+      sendForm.classList.remove("is-sent");
+      sendForm.elements.namedItem("name").focus();
+    });
+  }
 })();

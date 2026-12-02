@@ -1,245 +1,102 @@
 {
   "site": {
-    "name": "Kavelle",
-    "lang": "en",
-    "title": "Kavelle — interior design and architecture studio",
-    "description": "Kavelle designs private homes, villas and restaurants from the first sketch to the last cushion. Projects, services and a form to discuss yours."
+    "name": "Sébastien Daguin",
+    "lang": "fr",
+    "title": "Sébastien Daguin — Développeur iOS",
+    "description": "Mes applications iOS et mes projets open source en Swift. Découvrez Noctis, NoctisAI et MyNews, mon parcours et les moyens de me contacter."
   },
-  "form": {
-    "access_key": "fk_your_access_key"
-  },
+  "form": { "access_key": "" },
   "header": {
+    "home": "Accueil",
+    "primary": "Navigation principale",
+    "secondary": "Expertise et contact",
     "lang_label": "EN",
+    "lang_name": "Read in English",
     "nav_left": [
-      {
-        "label": "About",
-        "href": "#about"
-      },
-      {
-        "label": "Projects",
-        "href": "#projects"
-      }
+      { "label": "Parcours", "href": "#about" },
+      { "label": "Projets", "href": "#projects" }
     ],
     "nav_right": [
-      {
-        "label": "Services",
-        "href": "#services"
-      },
-      {
-        "label": "Contact",
-        "href": "#contact"
-      }
-    ]
-  },
-  "hero": {
-    "heading": "Kavelle, interior design and architecture studio",
-    "button": "View project",
-    "count_total": "05",
-    "slides": [
-      {
-        "title": "Casa Luma",
-        "image": "img/slide-1.webp",
-        "alt": "A travertine villa behind a dark reflecting pool at dusk",
-        "label": "1 of 5",
-        "state": "on",
-        "loading": "eager"
-      },
-      {
-        "title": "Stone Ribbon",
-        "image": "img/slide-2.webp",
-        "alt": "A living room with a curved stone wall and green accents",
-        "label": "2 of 5",
-        "state": "",
-        "loading": "lazy"
-      },
-      {
-        "title": "North Glass",
-        "image": "img/slide-3.webp",
-        "alt": "A glass and dark timber house among pines in fog",
-        "label": "3 of 5",
-        "state": "",
-        "loading": "lazy"
-      },
-      {
-        "title": "Jade Room",
-        "image": "img/slide-4.webp",
-        "alt": "A dining room with deep green lacquered walls",
-        "label": "4 of 5",
-        "state": "",
-        "loading": "lazy"
-      },
-      {
-        "title": "Quiet Atelier",
-        "image": "img/slide-5.webp",
-        "alt": "A boutique showroom under warm stone arches",
-        "label": "5 of 5",
-        "state": "",
-        "loading": "lazy"
-      }
-    ]
-  },
-  "projects": {
-    "heading": "Projects",
-    "lead": "Homes, buildings and places to eat, from the first sketch to the last cushion. Drag the row or scroll it sideways.",
-    "items": [
-      {
-        "title": "Private",
-        "image": "img/cat-1.webp",
-        "alt": "A calm bedroom suite in stone and linen"
-      },
-      {
-        "title": "Architecture",
-        "image": "img/cat-2.webp",
-        "alt": "A concrete and timber house on a hillside"
-      },
-      {
-        "title": "Commercial",
-        "image": "img/cat-3.webp",
-        "alt": "A restaurant with green velvet booths"
-      }
+      { "label": "Expertise", "href": "#services" },
+      { "label": "Contact", "href": "#contact" }
     ]
   },
   "about": {
-    "heading": "Studio philosophy",
-    "title_html": "A home that sounds<br>like its owner",
-    "image": "img/founder.webp",
-    "alt": "Ilse Kavell, founder of the studio",
-    "body_html": "<p>For me, design is a careful way of turning a feeling into a room. It does not matter how many things a space holds if together they say nothing about the people who live there. Comfort comes from a whole idea, and from materials, textures and objects that agree with each other.</p><p>Each project is led by one architect from the first meeting to the handover, with the whole studio behind them.</p>",
-    "sign_name": "Ilse Kavell,",
-    "sign_role": "Founder",
-    "button": "Read more"
+    "heading": "Mon parcours",
+    "title_html": "Développeur iOS<br>depuis cinq ans",
+    "image": "img/slide-5.webp",
+    "alt": "",
+    "body_html": "<p>Chez Bulle2Be, j’ai développé des applications de santé pour iPhone. J’ai aussi travaillé en freelance avec UIKit et SwiftUI, et publié mes propres applications sur l’App Store.</p><p>En 2025, j’ai suivi l’Apple Foundation Program Advanced à Simplon Montreuil. Chez Dev-ID, j’ai collaboré avec l’équipe sur plusieurs projets d’intelligence artificielle. Cette question m’occupe aussi sur mon temps libre. Avec NoctisAI, j’explore ce qu’un agent peut faire directement sur mon Mac.</p>",
+    "sign_name": "Sébastien Daguin",
+    "sign_role": "Développeur iOS",
+    "button": "Me contacter"
   },
   "services": {
-    "heading": "Services",
-    "more": "More",
+    "heading": "Mon expertise",
+    "more": "En discuter",
     "items": [
-      {
-        "title_html": "Interior<br>design",
-        "topic": "Interior design",
-        "image": "img/svc-1.webp",
-        "alt": "Material samples and sketches on a table",
-        "delay": "0s"
-      },
-      {
-        "title_html": "Architecture",
-        "topic": "Architecture",
-        "image": "img/svc-2.webp",
-        "alt": "A white model of a house on a drawing",
-        "delay": ".08s"
-      },
-      {
-        "title_html": "Site<br>supervision",
-        "topic": "Site supervision",
-        "image": "img/svc-3.webp",
-        "alt": "An architect checking drawings on a building site",
-        "delay": ".16s"
-      },
-      {
-        "title_html": "Turnkey<br>project",
-        "topic": "Turnkey project",
-        "image": "img/svc-4.webp",
-        "alt": "A finished kitchen with stone and oak",
-        "delay": ".24s"
-      }
+      { "title_html": "Applications<br>iOS", "topic": "Application iOS", "image": "img/svc-1.webp", "alt": "", "delay": "0s" },
+      { "title_html": "Interfaces<br>SwiftUI", "topic": "Interface SwiftUI", "image": "img/svc-2.webp", "alt": "", "delay": ".08s" },
+      { "title_html": "Intelligence<br>artificielle", "topic": "IA locale", "image": "img/svc-3.webp", "alt": "", "delay": ".16s" },
+      { "title_html": "Open<br>source", "topic": "Open source", "image": "img/svc-4.webp", "alt": "", "delay": ".24s" }
     ]
   },
   "stats": {
-    "label": "The studio in numbers",
+    "label": "Mon parcours en chiffres",
     "items": [
-      {
-        "value": "14",
-        "label": "Years of practice"
-      },
-      {
-        "value": "120",
-        "label": "Homes finished"
-      },
-      {
-        "value": "9",
-        "label": "Countries"
-      },
-      {
-        "value": "18",
-        "label": "People in the studio"
-      }
+      { "value": "5", "label": "ans de développement iOS" },
+      { "value": "3", "label": "projets à découvrir" },
+      { "value": "2", "label": "applications sur l’App Store" },
+      { "value": "1", "label": "agent IA open source" }
     ]
   },
   "contact": {
-    "heading": "Ready to talk about your project?",
-    "line_1": "Ready to talk about",
-    "line_2": "your project?",
-    "sub": "Fill in the form and we will get back to you within one working day.",
-    "subject": "New project from the website",
-    "label_name": "Name",
-    "label_email": "Email *",
-    "label_phone": "Phone *",
-    "label_message": "Comments",
-    "topics_legend": "What would you like to discuss?",
+    "heading": "Me contacter",
+    "line_1": "Un projet en tête ?",
+    "line_2": "Parlons-en.",
+    "sub": "Écrivez-moi pour une collaboration, une opportunité iOS ou un retour sur mon travail.",
+    "draft_sub": "Préparez votre message ici, puis envoyez-le depuis votre messagerie.",
+    "subject": "Contact depuis mon portfolio",
+    "label_name": "Votre nom",
+    "label_email": "Votre e-mail *",
+    "label_phone": "Téléphone (facultatif)",
+    "label_message": "Votre message *",
+    "topics_legend": "De quoi souhaitez-vous discuter ?",
     "topics": [
-      {
-        "value": "Interior design",
-        "checked": true
-      },
-      {
-        "value": "Architecture",
-        "checked": false
-      },
-      {
-        "value": "Site supervision",
-        "checked": false
-      },
-      {
-        "value": "Turnkey project",
-        "checked": false
-      }
+      { "value": "Application iOS", "checked": true },
+      { "value": "Interface SwiftUI", "checked": false },
+      { "value": "IA locale", "checked": false },
+      { "value": "Open source", "checked": false },
+      { "value": "Opportunité iOS", "checked": false },
+      { "value": "Avis sur mon travail", "checked": false }
     ],
-    "send": "Send",
-    "thanks_title": "Thank you,",
-    "thanks_text": "We will call or write within one working day.",
-    "again": "Send another message"
+    "send": "Envoyer le message",
+    "open_draft": "Ouvrir le brouillon",
+    "draft_status": "Si votre messagerie ne s’ouvre pas, écrivez-moi à l’adresse ci-dessous.",
+    "sending": "Envoi en cours…",
+    "send_error": "L’envoi a échoué. Réessayez ou écrivez-moi directement.",
+    "honeypot": "Laissez ce champ vide",
+    "direct_email": "M’écrire directement",
+    "thanks_title": "Merci",
+    "thanks_text": "J’ai bien reçu votre message.",
+    "again": "Envoyer un autre message"
   },
   "footer": {
-    "about": "Interior design and architecture studio. A fictional studio for a website template.",
+    "about": "Applications pour iPhone et projets open source en Swift.",
     "links_1": [
-      {
-        "label": "Home",
-        "href": "#top"
-      },
-      {
-        "label": "About",
-        "href": "#about"
-      },
-      {
-        "label": "Projects",
-        "href": "#projects"
-      },
-      {
-        "label": "Services",
-        "href": "#services"
-      }
+      { "label": "Accueil", "href": "#top" },
+      { "label": "Parcours", "href": "#about" },
+      { "label": "Projets", "href": "#projects" },
+      { "label": "Expertise", "href": "#services" }
     ],
     "links_2": [
-      {
-        "label": "Interior design",
-        "href": "#services"
-      },
-      {
-        "label": "Architecture",
-        "href": "#services"
-      },
-      {
-        "label": "Site supervision",
-        "href": "#services"
-      },
-      {
-        "label": "Contact",
-        "href": "#contact"
-      }
+      { "label": "Noctis", "href": "/projets/noctis/" },
+      { "label": "NoctisAI", "href": "/projets/noctisai/" },
+      { "label": "MyNews", "href": "/projets/mynews/" },
+      { "label": "Contact", "href": "#contact" }
     ],
-    "hours": "Mon – Fri, 9 am – 6 pm",
-    "phone": "+44 20 7000 0000",
-    "phone_href": "tel:+442070000000",
-    "email": "studio@example.com",
-    "copyright": "© Kavelle. Names, projects and numbers are examples."
+    "contact": "Me joindre",
+    "email": "sebdgn@sebastiendaguin.com",
+    "credit": "Modèle de"
   }
 }

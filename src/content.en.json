@@ -1,0 +1,102 @@
+{
+  "site": {
+    "name": "Sébastien Daguin",
+    "lang": "en",
+    "title": "Sébastien Daguin — iOS Developer",
+    "description": "My iOS apps and open-source projects in Swift. Explore Noctis, NoctisAI and MyNews, read about my background and get in touch."
+  },
+  "form": { "access_key": "" },
+  "header": {
+    "home": "Home",
+    "primary": "Main navigation",
+    "secondary": "Expertise and contact",
+    "lang_label": "FR",
+    "lang_name": "Lire en français",
+    "nav_left": [
+      { "label": "About", "href": "#about" },
+      { "label": "Projects", "href": "#projects" }
+    ],
+    "nav_right": [
+      { "label": "Expertise", "href": "#services" },
+      { "label": "Contact", "href": "#contact" }
+    ]
+  },
+  "about": {
+    "heading": "My background",
+    "title_html": "Five years of<br>iOS development",
+    "image": "img/slide-5.webp",
+    "alt": "",
+    "body_html": "<p>At Bulle2Be, I built health apps for iPhone. I’ve also worked as a freelance developer using UIKit and SwiftUI, and published my own apps on the App Store.</p><p>In 2025, I attended the Apple Foundation Program Advanced at Simplon Montreuil. At Dev-ID, I worked with the team on several AI projects. In my own time, I’m building NoctisAI to explore what an agent can do directly on my Mac.</p>",
+    "sign_name": "Sébastien Daguin",
+    "sign_role": "iOS Developer",
+    "button": "Get in touch"
+  },
+  "services": {
+    "heading": "My expertise",
+    "more": "Get in touch",
+    "items": [
+      { "title_html": "iOS<br>apps", "topic": "iOS app", "image": "img/svc-1.webp", "alt": "", "delay": "0s" },
+      { "title_html": "SwiftUI<br>interfaces", "topic": "SwiftUI interface", "image": "img/svc-2.webp", "alt": "", "delay": ".08s" },
+      { "title_html": "Artificial<br>intelligence", "topic": "Local AI", "image": "img/svc-3.webp", "alt": "", "delay": ".16s" },
+      { "title_html": "Open<br>source", "topic": "Open source", "image": "img/svc-4.webp", "alt": "", "delay": ".24s" }
+    ]
+  },
+  "stats": {
+    "label": "My work in numbers",
+    "items": [
+      { "value": "5", "label": "years in iOS development" },
+      { "value": "3", "label": "featured projects" },
+      { "value": "2", "label": "apps on the App Store" },
+      { "value": "1", "label": "open-source AI agent" }
+    ]
+  },
+  "contact": {
+    "heading": "Get in touch",
+    "line_1": "Have a project in mind?",
+    "line_2": "Let’s talk.",
+    "sub": "Get in touch about a collaboration, an iOS role, or feedback on my work.",
+    "draft_sub": "Prepare your message here, then send it from your email app.",
+    "subject": "Message from my portfolio",
+    "label_name": "Your name",
+    "label_email": "Your email *",
+    "label_phone": "Phone (optional)",
+    "label_message": "Your message *",
+    "topics_legend": "What would you like to discuss?",
+    "topics": [
+      { "value": "iOS app", "checked": true },
+      { "value": "SwiftUI interface", "checked": false },
+      { "value": "Local AI", "checked": false },
+      { "value": "Open source", "checked": false },
+      { "value": "iOS opportunity", "checked": false },
+      { "value": "Feedback on my work", "checked": false }
+    ],
+    "send": "Send message",
+    "open_draft": "Open email draft",
+    "draft_status": "If your email app does not open, you can reach me at the address below.",
+    "sending": "Sending…",
+    "send_error": "Your message could not be sent. Please try again or email me directly.",
+    "honeypot": "Leave this field empty",
+    "direct_email": "Email me directly",
+    "thanks_title": "Thank you",
+    "thanks_text": "I’ve received your message.",
+    "again": "Send another message"
+  },
+  "footer": {
+    "about": "iPhone apps and open-source projects in Swift.",
+    "links_1": [
+      { "label": "Home", "href": "#top" },
+      { "label": "About", "href": "#about" },
+      { "label": "Projects", "href": "#projects" },
+      { "label": "Expertise", "href": "#services" }
+    ],
+    "links_2": [
+      { "label": "Noctis", "href": "/en/projects/noctis/" },
+      { "label": "NoctisAI", "href": "/en/projects/noctisai/" },
+      { "label": "MyNews", "href": "/en/projects/mynews/" },
+      { "label": "Contact", "href": "#contact" }
+    ],
+    "contact": "Get in touch",
+    "email": "sebdgn@sebastiendaguin.com",
+    "credit": "Template by"
+  }
+}

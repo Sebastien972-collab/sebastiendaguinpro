@@ -1,77 +1,22 @@
-# Kavelle — free Astro template with a working contact form
+# Sébastien Daguin — Développeur iOS
 
-A dark one-page site for an interior design or architecture studio: a full-screen project slider, project categories, the studio philosophy, services, numbers and a contact form that sends to Formgong.
+Portfolio bilingue construit avec Astro à partir du thème Kavelle. Le carrousel et la galerie présentent Noctis, NoctisAI et MyNews. Chaque fiche donne accès à l’application sur l’App Store ou au dépôt GitHub.
 
-![Kavelle screenshot](./screenshot.png)
-
-**Live demo:** https://kavelle.formgong.com · **Template page:** https://formgong.com/en/website-templates/kavelle/?utm_source=github&utm_medium=template&utm_campaign=kavelle-astro
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/formgong-hq/kavelle-astro)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/formgong-hq/kavelle-astro)
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/formgong-hq/kavelle-astro)
-
-## Features
-
-- One-page, responsive, fonts bundled (no Google Fonts requests)
-- Contact form that works without a server, powered by [Formgong](https://formgong.com/?utm_source=github&utm_medium=template&utm_campaign=kavelle-astro&utm_content=features), a free form backend
-- Spam protection (honeypot), success/error states from the real server answer
-- Privacy page included · MIT licensed
-
-## Quick start
+## Développement
 
 ```sh
-npm install
-npm run dev     # http://localhost:4321
-npm run build   # static site in dist/
+npm ci
+npm run dev
 ```
 
-## Contact form via Formgong
+La version française se trouve à `/` et la version anglaise à `/en/`. `npm run build` produit le site statique dans `dist/`. `npm run preview` permet de parcourir cette version compilée.
 
-The form posts straight to `https://formgong.com/submit`; no backend, no PHP, no serverless function.
+## Contenu
 
+Le catalogue, l’ordre des projets et les textes des fiches dans les deux langues se trouvent dans `src/projects.ts`. Les autres textes sont dans `src/content.json` pour le français et `src/content.en.json` pour l’anglais.
 
-1. Create a form at https://formgong.com/new and copy its access key.
-2. Open `src/content.json` and replace `fk_your_access_key` (under `form.access_key`) with that key. Every text of the page lives in the same file.
-3. The form sends `name`, `email`, `phone`, `service`, `message`, `subject`, `botcheck`. The page shows thanks only when Formgong answers `success: true`.
+Le formulaire ouvre un brouillon dans la messagerie du visiteur. Pour activer l’envoi direct dans les deux langues, renseigner la clé publique Formgong dans `form.access_key` de `src/content.json` avant de compiler le site. Une adresse de contact reste accessible dans les deux modes.
 
-Submissions arrive by email (and optionally Telegram, Slack or Discord). Formgong has a free plan: [create a free form](https://formgong.com/?utm_source=github&utm_medium=template&utm_campaign=kavelle-astro&utm_content=form-setup).
+## Crédits
 
-## Deploy
-
-Build command: `npm run build` · Output directory: `dist`. Works on Netlify, Vercel, Cloudflare and any static host.
-
-## Files
-
-
-```
-public/
-  fonts/  (7 files)
-  img/  (13 files)
-  site.css
-  site.js
-src/
-  components/  (8 files)
-  layouts/
-    Base.astro
-  pages/
-    index.astro
-  content.json
-.gitignore
-astro.config.mjs
-LICENSE
-package.json
-```
-
-## Images
-
-The photos were generated for this template (ChatGPT image generation, OpenAI). The rooms, buildings and people are fictional. Replace them with your own work before launch.
-
-## Fonts
-
-Italiana, DM Sans: bundled as WOFF2 files (Latin and Latin Extended), no requests to Google Fonts. SIL Open Font License 1.1, the licence texts are next to the font files.
-
-MIT license.
-
-## License
-
-MIT © Formgong. Demo names, texts and photos are fictional sample content. Questions: support@formgong.com
+Thème [Kavelle de Formgong](https://github.com/formgong-hq/kavelle-astro), sous licence MIT. Les photographies d’architecture du thème illustrent l’accueil. Les polices Italiana et DM Sans sont hébergées dans `public/fonts/`, avec leurs licences.

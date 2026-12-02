@@ -1,10 +1,22 @@
 ---
-import c from "../content.json";
+import { projects, projectPath, type Lang } from "../projects";
+
+interface Props { lang?: Lang }
+const { lang = "fr" } = Astro.props;
+const labels = lang === "fr"
+  ? { heading: "Mes projets", lead: "Un journal personnel, un agent IA local et un lecteur RSS. Trois projets que je développe en Swift pour iPhone, iPad et Mac." }
+  : { heading: "My projects", lead: "A personal journal, a local AI agent and an RSS reader. Three projects I’m building in Swift for iPhone, iPad and Mac." };
 ---
 <section id="projects" aria-labelledby="projects-h">
-  <h2 class="h2" id="projects-h" data-in="down">{c.projects.heading}</h2>
-  <p class="lead" data-in="up">{c.projects.lead}</p>
+  <h2 class="h2" id="projects-h" data-in="down">{labels.heading}</h2>
+  <p class="lead" data-in="up">{labels.lead}</p>
   <div class="cats" data-cats>
-    {c.projects.items.map((p) => (<a class="cat ph" href="#contact" data-in="up"><img src={"/" + p.image} width="1200" height="800" alt={p.alt} loading="lazy" draggable="false"><span>{p.title}</span><em aria-hidden="true">→</em></a>))}
+    {projects.map((project) => (
+      <a class="cat ph" href={projectPath(project, lang)} data-in="up">
+        <img src={project.galleryImage} width="1200" height="800" alt="" loading="lazy" draggable="false">
+        <span>{project.name} — {project.copy[lang].category}</span>
+        <em aria-hidden="true">→</em>
+      </a>
+    ))}
   </div>
 </section>

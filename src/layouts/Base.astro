@@ -1,19 +1,32 @@
 ---
-import c from "../content.json";
+import type fr from "../content.json";
+import SectionHeader from "../components/SectionHeader.astro";
+import SectionFooter from "../components/SectionFooter.astro";
+
+interface Props {
+  c: typeof fr;
+  alternate: string;
+  title?: string;
+  description?: string;
+  preload?: string;
+}
+const { c, alternate, title = c.site.title, description = c.site.description, preload } = Astro.props;
 ---
 <!doctype html>
 <html lang={c.site.lang}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{c.site.title}</title>
-<meta name="description" content={c.site.description}>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121414'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2334c49a' stroke-width='1.6'/%3E%3Cpath d='M12 9v14M12 16l7-7M12 16l7 7' fill='none' stroke='%2334c49a' stroke-width='1.6'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="/img/slide-1.webp">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121414'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%2334c49a' font-family='Georgia,serif' font-size='20'%3ES%3C/text%3E%3C/svg%3E">
+{preload && <link rel="preload" as="image" href={preload}>}
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
+<SectionHeader c={c} alternate={alternate} />
 <slot />
+<SectionFooter c={c} />
 <script is:inline src="/site.js" defer></script>
 </body>
 </html>
