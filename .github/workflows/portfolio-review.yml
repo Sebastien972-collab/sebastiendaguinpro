@@ -1,0 +1,98 @@
+name: Vérification du portfolio
+on:
+  push:
+    branches: [feat/vitrine-ios-sebastien-daguin]
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - name: Vérifier les pages et ressources générées
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.urls = []
+              def handle_starttag(self, name, attrs):
+                  attrs = dict(attrs)
+                  if 'id' in attrs:
+                      self.ids.add(attrs['id'])
+                  for attr in ['href', 'src']:
+                      if attr in attrs:
+                          self.urls.append(attrs[attr])
+          root = pathlib.Path('dist')
+          pages = {}
+          for file in root.rglob('*.html'):
+              parser = Links()
+              parser.feed(file.read_text())
+              pages[file] = parser
+          assert len(pages) == 1 + len(json.loads(pathlib.Path('src/content.json').read_text())['projects'])
+          for file, page in pages.items():
+              for url in page.urls:
+                  parts = urlsplit(url)
+                  if parts.scheme or parts.netloc:
+                      continue
+                  target = root / parts.path.lstrip('/') if parts.path.startswith('/') else file.parent / parts.path if parts.path else file
+                  if target.is_dir():
+                      target = target / 'index.html'
+                  assert target.is_file(), (file, url)
+                  if parts.fragment:
+                      assert parts.fragment in pages[target].ids, (file, url)
+          print(f'{len(pages)} pages vérifiées, ancres et ressources locales incluses.')
+          PY
+      - name: Tester en navigateur
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-browser" --no-audit --no-fund puppeteer-core@24
+          python3 -m http.server 4173 --directory dist > "$RUNNER_TEMP/portfolio-server.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/portfolio-browser/node_modules" node <<'JS'
+          const puppeteer = require('puppeteer-core');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await puppeteer.launch({executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox']});
+            try {
+              const page = await browser.newPage();
+              const errors = [];
+              page.on('pageerror', error => errors.push(error.message));
+              page.on('response', r => { if (r.status() >= 400) errors.push(r.url() + ' ' + r.status()); });
+              for (const width of [1440, 390, 320]) {
+                await page.setViewport({width, height: 900, deviceScaleFactor: 1});
+                await page.goto('http://127.0.0.1:4173', {waitUntil:'networkidle0'});
+                await page.evaluate(() => document.fonts.ready);
+                assert.equal(await page.locator('h1').map(el => el.innerText.replace(/\s+/g,' ')).wait(), 'Sébastien Daguin.');
+                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'page trop large');
+                const count = () => page.$$eval('.project-card:not([hidden])', cards => cards.length);
+                assert.equal(await count(),5);
+                for (const [category, expected] of [['Professionnel',2],['Personnel',3],['all',5]]) {
+                  await page.click('[data-filter="' + category + '"]');
+                  assert.equal(await count(),expected);
+                }
+                await page.evaluate(() => {document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0);});
+                if (width !== 320) await page.screenshot({path: 'portfolio-' + width + '.png'});
+                await page.click('a[href="/projets/spacees/"]');
+                await page.waitForSelector('h1');
+                assert.equal(await page.$eval('h1', el => el.innerText), 'Spacees');
+                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+                await page.click('a.back-link');
+                await page.waitForSelector('#projets');
+              }
+              assert.deepEqual(errors, []);
+            } finally { await browser.close(); }
+          })().catch(error => {console.error(error);process.exit(1);});
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apercus-portfolio
+          path: portfolio-*.png
