@@ -32,70 +32,90 @@
     ]
   },
   "hero": {
-    "heading": "Kavelle, interior design and architecture studio",
-    "button": "View project",
+    "heading": "Les projets iOS de Sébastien Daguin",
+    "button": "Voir le projet",
     "count_total": "05",
     "slides": [
       {
-        "title": "Casa Luma",
+        "title": "Spacees",
         "image": "img/slide-1.webp",
-        "alt": "A travertine villa behind a dark reflecting pool at dusk",
-        "label": "1 of 5",
+        "alt": "",
+        "label": "1 sur 5",
         "state": "on",
-        "loading": "eager"
+        "loading": "eager",
+        "href": "https://apps.apple.com/fr/app/spacees/id1513864730"
       },
       {
-        "title": "Stone Ribbon",
+        "title": "Vox Chat",
         "image": "img/slide-2.webp",
-        "alt": "A living room with a curved stone wall and green accents",
-        "label": "2 of 5",
+        "alt": "",
+        "label": "2 sur 5",
         "state": "",
-        "loading": "lazy"
+        "loading": "lazy",
+        "href": "https://oreus.ai/vox-chat"
       },
       {
-        "title": "North Glass",
+        "title": "Noctis",
         "image": "img/slide-3.webp",
-        "alt": "A glass and dark timber house among pines in fog",
-        "label": "3 of 5",
+        "alt": "",
+        "label": "3 sur 5",
         "state": "",
-        "loading": "lazy"
+        "loading": "lazy",
+        "href": "https://github.com/Sebastien972-collab/NoctisAi"
       },
       {
-        "title": "Jade Room",
+        "title": "MyNews",
         "image": "img/slide-4.webp",
-        "alt": "A dining room with deep green lacquered walls",
-        "label": "4 of 5",
+        "alt": "",
+        "label": "4 sur 5",
         "state": "",
-        "loading": "lazy"
+        "loading": "lazy",
+        "href": "https://apps.apple.com/fr/app/mynews/id6447813519"
       },
       {
-        "title": "Quiet Atelier",
+        "title": "Fullmoon",
         "image": "img/slide-5.webp",
-        "alt": "A boutique showroom under warm stone arches",
-        "label": "5 of 5",
+        "alt": "",
+        "label": "5 sur 5",
         "state": "",
-        "loading": "lazy"
+        "loading": "lazy",
+        "href": "https://github.com/Sebastien972-collab/fullmoon-ios"
       }
     ]
   },
   "projects": {
-    "heading": "Projects",
-    "lead": "Homes, buildings and places to eat, from the first sketch to the last cushion. Drag the row or scroll it sideways.",
+    "heading": "Mes projets",
+    "lead": "Chez Dev-ID, j’ai contribué à Spacees et à Vox Chat. Mes projets personnels explorent l’IA locale avec Noctis, la lecture de flux RSS avec MyNews et le chat en SwiftUI avec mon adaptation de Fullmoon.",
     "items": [
       {
-        "title": "Private",
+        "title": "Spacees — Planning et réservation d’espaces",
         "image": "img/cat-1.webp",
-        "alt": "A calm bedroom suite in stone and linen"
+        "alt": "",
+        "href": "https://apps.apple.com/fr/app/spacees/id1513864730"
       },
       {
-        "title": "Architecture",
+        "title": "Vox Chat — Conversation avec les agents IA",
         "image": "img/cat-2.webp",
-        "alt": "A concrete and timber house on a hillside"
+        "alt": "",
+        "href": "https://oreus.ai/vox-chat"
       },
       {
-        "title": "Commercial",
+        "title": "Noctis — Assistant IA local en Swift",
         "image": "img/cat-3.webp",
-        "alt": "A restaurant with green velvet booths"
+        "alt": "",
+        "href": "https://github.com/Sebastien972-collab/NoctisAi"
+      },
+      {
+        "title": "MyNews — Lecteur de flux RSS pour iPhone",
+        "image": "img/slide-4.webp",
+        "alt": "",
+        "href": "https://apps.apple.com/fr/app/mynews/id6447813519"
+      },
+      {
+        "title": "Fullmoon — Client SwiftUI adapté à Noctis",
+        "image": "img/slide-5.webp",
+        "alt": "",
+        "href": "https://github.com/Sebastien972-collab/fullmoon-ios"
       }
     ]
   },
