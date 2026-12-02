@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import fr from "../content.json";
+import en from "../content.en.json";
+import SectionHero from "./SectionHero.astro";
+import SectionProjects from "./SectionProjects.astro";
+import SectionAbout from "./SectionAbout.astro";
+import SectionServices from "./SectionServices.astro";
+import SectionStats from "./SectionStats.astro";
+import SectionContact from "./SectionContact.astro";
+import type { Lang } from "../projects";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = lang === "fr" ? fr : en;
+---
+<Base c={c} alternate={lang === "fr" ? "/en/" : "/"} preload="/img/slide-1.webp">
+  <main id="top">
+    <SectionHero lang={lang} />
+    <SectionProjects lang={lang} />
+    <SectionAbout c={c} />
+    <SectionServices c={c} />
+    <SectionStats c={c} />
+    <SectionContact c={c} />
+  </main>
+</Base>

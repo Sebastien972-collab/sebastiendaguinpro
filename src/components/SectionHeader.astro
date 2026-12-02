@@ -1,12 +1,20 @@
 ---
-import c from "../content.json";
+import fr from "../content.json";
+
+interface Props {
+  c?: typeof fr;
+  alternate?: string;
+}
+
+const { c = fr, alternate = "/en/" } = Astro.props;
+const home = c.site.lang === "en" ? "/en/" : "/";
 ---
 <header id="top-bar">
-  <nav class="nav-l" aria-label="Main, left">{c.header.nav_left.map((l) => (<a href={l.href}>{l.label}</a>))}</nav>
-  <a class="logo" href="#top" aria-label={`${c.site.name}, home`}>{c.site.name}</a>
+  <nav class="nav-l" aria-label={c.header.primary}>{c.header.nav_left.map((l) => (<a href={home + l.href}>{l.label}</a>))}</nav>
+  <a class="logo" href={home + "#top"} aria-label={`${c.site.name}, ${c.header.home}`}>{c.site.name}</a>
   <div class="right">
-    <nav class="nav-r" aria-label="Main, right">{c.header.nav_right.map((l) => (<a href={l.href}>{l.label}</a>))}</nav>
-    <span class="lang">{c.header.lang_label}</span>
+    <nav class="nav-r" aria-label={c.header.secondary}>{c.header.nav_right.map((l) => (<a href={home + l.href}>{l.label}</a>))}</nav>
+    <a class="lang" href={alternate} lang={c.header.lang_label.toLowerCase()} hreflang={c.header.lang_label.toLowerCase()} aria-label={c.header.lang_name}>{c.header.lang_label}</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h18M3 16h18" /></svg></button>
   </div>
 </header>

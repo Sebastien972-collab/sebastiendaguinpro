@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectDetail from "../components/ProjectDetail.astro";
+import fr from "../content.json";
+import en from "../content.en.json";
+import { projects, projectPath } from "../projects";
+
+export function getStaticPaths() {
+  const languages = ["fr", "en"] as const;
+  return projects.flatMap(project => languages.map(lang => ({
+    params: { path: projectPath(project, lang).slice(1, -1) },
+    props: { project, lang }
+  })));
+}
+
+const { project, lang } = Astro.props;
+const c = lang === "fr" ? fr : en;
+const alternate = projectPath(project, lang === "fr" ? "en" : "fr");
+---
+<Base c={c} alternate={alternate} title={`${project.name} — ${c.site.name}`} description={project.copy[lang].intro}>
+  <main>
+    <ProjectDetail project={project} lang={lang} />
+  </main>
+</Base>

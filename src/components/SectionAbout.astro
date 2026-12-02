@@ -1,5 +1,11 @@
 ---
-import c from "../content.json";
+import fr from "../content.json";
+
+interface Props {
+  c?: typeof fr;
+}
+
+const { c = fr } = Astro.props;
 ---
 <section id="about" aria-labelledby="about-h">
   <h2 class="h2" id="about-h" data-in="down">{c.about.heading}</h2>
