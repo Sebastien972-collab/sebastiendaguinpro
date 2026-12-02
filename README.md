@@ -2,6 +2,8 @@
 
 Vitrine en français des réalisations iOS de Sébastien Daguin. Astro génère la page d’accueil et une fiche statique pour chaque projet.
 
+![Aperçu de la page d’accueil du portfolio](./screenshot.jpg)
+
 ## Développement
 
 ```sh
