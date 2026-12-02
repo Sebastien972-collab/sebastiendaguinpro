@@ -1,13 +1,23 @@
 ---
 import c from "../content.json";
+import Icon from "./Icon.astro";
 ---
-<section class="hero" aria-roledescription="carousel" aria-label="Selected projects" data-hero>
-  <h1 class="sr">{c.hero.heading}</h1>
-  {c.hero.slides.map((s) => (<article class={`slide ${s.state}`} aria-roledescription="slide" aria-label={s.label}><img src={"/" + s.image} width="1536" height="1024" alt={s.alt} loading={s.loading}><div class="cap"><h2>{s.title}</h2><a class="btn" href="#projects">{c.hero.button} <span class="arr" aria-hidden="true">→</span></a></div></article>))}
-  <div class="bars" aria-hidden="true" data-bars>{c.hero.slides.map((s) => (<i></i>))}</div>
-  <div class="hero-ctl">
-    <p class="count" aria-live="polite"><b data-cur>01</b> / {c.hero.count_total}</p>
-    <button type="button" aria-label="Previous project" data-prev><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7" /></svg></button>
-    <button type="button" aria-label="Next project" data-next><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7" /></svg></button>
+<section class="hero container" aria-labelledby="titre">
+  <div class="hero-copy">
+    <p class="eyebrow hero-role"><span class="role-rule" aria-hidden="true"></span>{c.hero.role}</p>
+    <h1 id="titre">Sébastien<br />Daguin<span>.</span></h1>
+    <p class="hero-intro">Je développe des applications natives en <strong>Swift</strong>, du planning partagé chez Dev-ID à l’intelligence artificielle qui tourne sur l’iPhone.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#projets">Voir mes projets <Icon name="arrow-down" /></a>
+      <a class="text-link github-link" href={c.site.github}><Icon name="github" /> GitHub <Icon name="arrow-up-right" /></a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <i class="crop crop-tl"></i><i class="crop crop-tr"></i><i class="crop crop-bl"></i><i class="crop crop-br"></i>
+    <img src="/img/swift-fold.webp" alt="" width="1440" height="960" loading="eager" fetchpriority="high" />
+  </div>
+  <div class="hero-notes">
+    <span><Icon name="pin" />{c.hero.location}</span>
+    <span><Icon name="layers" />Swift / SwiftUI / UIKit</span>
   </div>
 </section>

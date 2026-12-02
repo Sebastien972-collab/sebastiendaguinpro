@@ -1,12 +1,17 @@
 ---
 import c from "../content.json";
+import Icon from "./Icon.astro";
 ---
-<header id="top-bar">
-  <nav class="nav-l" aria-label="Main, left">{c.header.nav_left.map((l) => (<a href={l.href}>{l.label}</a>))}</nav>
-  <a class="logo" href="#top" aria-label={`${c.site.name}, home`}>{c.site.name}</a>
-  <div class="right">
-    <nav class="nav-r" aria-label="Main, right">{c.header.nav_right.map((l) => (<a href={l.href}>{l.label}</a>))}</nav>
-    <span class="lang">{c.header.lang_label}</span>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h18M3 16h18" /></svg></button>
+<header class="site-header" id="haut">
+  <div class="container header-inner">
+    <a class="wordmark" href="/" aria-label="Sébastien Daguin, accueil">
+      <img src="/favicon.svg" width="36" height="36" alt="" />
+      <span>{c.site.name}</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="/#projets">Projets</a>
+      <a href="/#parcours">Parcours</a>
+      <a class="nav-contact" href="/#contact">Me contacter <Icon name="arrow-up-right" /></a>
+    </nav>
   </div>
 </header>

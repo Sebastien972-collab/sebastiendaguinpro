@@ -1,15 +1,18 @@
 ---
 import c from "../content.json";
 ---
-<section id="about" aria-labelledby="about-h">
-  <h2 class="h2" id="about-h" data-in="down">{c.about.heading}</h2>
-  <div class="phil-grid">
-    <div class="ph" data-in="right"><img src={"/" + c.about.image} width="800" height="1000" alt={c.about.alt} loading="lazy"></div>
-    <div class="phil-txt" data-in="left">
-      <h3 set:html={c.about.title_html}></h3>
-      <div class="body" set:html={c.about.body_html}></div>
-      <p class="sign"><b>{c.about.sign_name}</b>{c.about.sign_role}</p>
-      <a class="btn" href="#contact">{c.about.button} <span class="arr" aria-hidden="true">→</span></a>
+<section class="about section-rule" id="parcours" aria-labelledby="parcours-titre">
+  <div class="container about-grid">
+    <div>
+      <h2 class="section-title" id="parcours-titre">Mon parcours<span>.</span></h2>
+      <p class="about-intro">Originaire de Martinique et installé en Île-de-France, je développe sur iOS depuis cinq ans. J’aime suivre une fonctionnalité du premier écran jusqu’à sa mise entre les mains des utilisateurs.</p>
+    </div>
+    <div>
+      <ul class="experience-list">
+        {c.experience.map((item) => <li><div class="job-info"><span class="period">{item.period}</span><h3>{item.company}</h3></div><p class="job-role">{item.role}</p><p class="job-description">{item.body}</p></li>)}
+      </ul>
+      <h3 class="training-title">Formation</h3>
+      <ul class="education-list">{c.education.map((item) => <li><span class="period">{item.year}</span><div><strong>{item.name}</strong><p>{item.school}</p></div></li>)}</ul>
     </div>
   </div>
 </section>

@@ -1,0 +1,155 @@
+---
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const week = [["L", "16"], ["M", "17"], ["M", "18"], ["J", "19"], ["V", "20"]];
+---
+<div class:list={["project-art", "art-" + slug]} aria-hidden="true">
+  {slug === "spacees" && (
+    <div class="paper-scene">
+      <div class="phone">
+        <div class="glass">
+          <div class="speaker"></div>
+          <div class="system-bar"><span>9:41</span><i></i></div>
+          <div class="screen-body">
+            <small>Spacees</small>
+            <strong>Mon planning</strong>
+            <div class="calendar">{week.map(([day, date]) => <span>{day}<b>{date}</b></span>)}</div>
+            <div class="appointment"><span>09:00 — 10:00</span><b>Réunion d’équipe</b><em>Salle Martinique</em></div>
+            <div class="appointment lilac"><span>10:30 — 12:00</span><b>Atelier produit</b><em>Espace collaboratif</em></div>
+            <div class="appointment peach"><span>14:00 — 16:00</span><b>Bureau partagé</b><em>Étage 2</em></div>
+          </div>
+        </div>
+      </div>
+      <div class="booking-slip"><i>✓</i><div><span>Réservation confirmée</span><b>Salle Martinique</b></div></div>
+    </div>
+  )}
+  {slug === "vox" && (
+    <>
+      <img class="scene-image" src="/img/vox-orb.webp" width="1200" height="760" alt="" loading="lazy" />
+      <div class="voice-bubble"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="chat-fragment"><i></i><b>Vox</b><span>À l’écoute</span></div>
+    </>
+  )}
+  {slug === "noctis" && (
+    <>
+      <img class="scene-image" src="/img/noctis-moon.webp" width="1120" height="710" alt="" loading="lazy" />
+      <div class="terminal">
+        <div class="terminal-top"><i></i><i></i><i></i><span>Noctis CLI</span></div>
+        <div class="terminal-body"><span><em>❯</em> noctis</span><b>✦ Noctis</b><small>Modèle local prêt<span class="cursor"></span></small></div>
+      </div>
+    </>
+  )}
+  {slug === "mynews" && (
+    <div class="news-sheet">
+      <div class="news-header">MyNews</div>
+      <div class="news-nav"><b>À la une</b><span>Mes flux</span><span>Favoris</span></div>
+      <div class="news-feature"><div class="ridgeline"></div><div class="ridgeline front"></div><div class="sun"></div></div>
+      <div class="news-headline"><small>Découverte</small><strong>Au fil de l’actualité</strong><i></i><i></i></div>
+    </div>
+  )}
+  {slug === "fullmoon" && (
+    <div class="moon-chat">
+      <div class="moon-heading"><i></i><b>Fullmoon</b><span>•••</span></div>
+      <div class="moon-body"><p>Peux-tu m’aider ?</p><p><span>✦</span> Bien sûr. Par où commence-t-on ?</p></div>
+      <div class="moon-input">Message… <b>↑</b></div>
+    </div>
+  )}
+</div>
+<style>
+  .project-art {
+    position: relative; isolation: isolate; overflow: hidden; width: 100%; height: 100%;
+    aspect-ratio: 1.65; container-type: inline-size; user-select: none;
+    font: 500 14px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: #242927; letter-spacing: normal; text-align: left; text-transform: none;
+  }
+  .project-art *, .project-art *::before, .project-art *::after { box-sizing: border-box; }
+  .scene-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .art-spacees {
+    background: linear-gradient(132deg, #f3d9bb, #f1c19d 52%, #d89d7b);
+  }
+  .paper-scene { position: absolute; inset: 0; background: linear-gradient(125deg, transparent 57%, #fff3 58%, transparent 76%); }
+  .phone {
+    position: absolute; width: 39cqw; height: 78cqw; left: 36.5%; top: 10.5%;
+    padding: .62cqw; border-radius: 6.1cqw; transform: rotate(9deg);
+    background: linear-gradient(120deg, #f8f8ed 1%, #a59c93 20%, #faf6ea 36%, #b1a99d 65%, #f5f2e8 82%, #92877e 99%);
+    box-shadow: .1cqw .15cqw .18cqw #6b574b, 1.5cqw 2.7cqw 3cqw #74524245, 4.5cqw 6cqw 8cqw #77513f35;
+  }
+  .glass { position: relative; height: 100%; overflow: hidden; border: .81cqw solid #282725; border-radius: 5.48cqw; background: #f9f9f5; }
+  .system-bar { height: 5cqw; padding: 1.55cqw 2.6cqw 0; display: flex; justify-content: space-between; font-size: 1.12cqw; font-weight: 750; }
+  .system-bar i { width: 2.4cqw; height: .86cqw; margin-top: .13cqw; border: .13cqw solid #333; border-radius: .22cqw; background: #333; }
+  .speaker { position: absolute; top: .85cqw; left: 36%; width: 28%; height: 1.8cqw; border-radius: 4cqw; background: #1e1e1c; }
+  .screen-body { padding: .9cqw 2.25cqw; }
+  .screen-body > small { display: block; color: #497256; font-size: 1.65cqw; font-weight: 700; }
+  .screen-body > strong { display: block; margin: .55cqw 0 1.95cqw; font-size: 4.05cqw; line-height: 1; letter-spacing: -.22cqw; }
+  .calendar { display: flex; justify-content: space-between; }
+  .calendar span { display: grid; gap: .55cqw; justify-items: center; padding: .7cqw 1cqw; font-size: 1.15cqw; color: #646763; }
+  .calendar b { color: #262b28; font-size: 1.85cqw; }
+  .calendar span:nth-child(3), .calendar span:nth-child(3) b { border-radius: 1.75cqw; background: #44674f; color: white; }
+  .appointment { display: grid; gap: .4cqw; margin-top: 1.48cqw; padding: 1.55cqw 1.7cqw; border-radius: 1.55cqw; background: #dee9d9; border-left: .55cqw solid #7e9c7d; }
+  .appointment span, .appointment em { font-size: 1.25cqw; font-style: normal; color: #465345; }
+  .appointment b { font-size: 2.05cqw; }
+  .appointment.lilac { background: #e8e3f0; border-color: #9f8cb4; }
+  .appointment.peach { background: #f2e4d6; border-color: #c39d7c; }
+  .booking-slip { position: absolute; display: flex; align-items: center; gap: 1.6cqw; left: 12%; top: 61%; padding: 1.8cqw 2.9cqw 1.8cqw 1.7cqw; background: #fffef9; border-radius: 2.3cqw; box-shadow: .6cqw 1.7cqw 4cqw #60453536; transform: rotate(-6deg); }
+  .booking-slip i { display: grid; place-items: center; width: 5cqw; height: 5cqw; border-radius: 50%; background: #dce8d7; color: #43724b; font-size: 2.8cqw; font-style: normal; }
+  .booking-slip span, .booking-slip b { display: block; }
+  .booking-slip span { font-size: 1.38cqw; color: #5b625b; }
+  .booking-slip b { margin-top: .5cqw; font-size: 2.1cqw; letter-spacing: -.07cqw; }
+
+  .art-vox { background: #d8cce9; }
+  .voice-bubble, .chat-fragment { position: absolute; display: flex; align-items: center; border: 1px solid #fff9; background: #f6f1ffde; color: #4a3c66; box-shadow: .4cqw 1.3cqw 3.2cqw #58388730; }
+  .voice-bubble { left: 17%; top: 25%; height: 6.5cqw; gap: .5cqw; padding: 0 2cqw; border-radius: 2.4cqw 2.4cqw .65cqw 2.4cqw; transform: rotate(-8deg); }
+  .voice-bubble i { height: 1.2cqw; width: .44cqw; background: #71608d; border-radius: 1cqw; }
+  .voice-bubble i:nth-child(3n), .voice-bubble i:nth-child(3n+2) { height: 2.2cqw; }
+  .voice-bubble i:nth-child(4), .voice-bubble i:nth-child(6) { height: 3cqw; }
+  .chat-fragment { bottom: 21%; right: 12%; gap: .95cqw; padding: 1.7cqw 2cqw; border-radius: 3cqw 3cqw 3cqw .6cqw; transform: rotate(6deg); font-size: 1.72cqw; }
+  .chat-fragment i { width: 1.25cqw; height: 1.25cqw; border-radius: 50%; background: #8e6ac2; }
+  .chat-fragment span { font-size: 1.55cqw; color: #6c5e7d; }
+
+  .art-noctis { background: #121b31; }
+  .terminal { position: absolute; left: 12.5%; top: 47%; width: 40cqw; border: 1px solid #8a96bd66; border-radius: 1.6cqw; background: linear-gradient(130deg,#28324bfa,#141d30ed); color: #f2effa; box-shadow: .5cqw 2.8cqw 5cqw #060a1570; transform: rotate(-5deg); font-family: ui-monospace, Menlo, monospace; }
+  .terminal-top { display: flex; gap: .65cqw; align-items: center; padding: 1cqw 1.4cqw; border-bottom: 1px solid #aeb9db30; }
+  .terminal-top i { width: .78cqw; height: .78cqw; border-radius: 50%; background: #c79299; }
+  .terminal-top i:nth-child(2) { background: #b7ac89; }
+  .terminal-top i:nth-child(3) { background: #8ea99d; }
+  .terminal-top span { margin-left: 6.3cqw; font-size: 1.35cqw; color: #bfc6da; }
+  .terminal-body { display: grid; gap: 1.45cqw; padding: 2.1cqw 2.4cqw 2.4cqw; }
+  .terminal-body > span { font-size: 1.7cqw; }
+  .terminal-body em { font-style: normal; color: #96c8ae; }
+  .terminal-body b { color: #d7cefb; font-size: 2.3cqw; font-weight: 500; }
+  .terminal-body small { display: flex; gap: .7cqw; align-items: center; color: #afbcd5; font-size: 1.4cqw; }
+  .cursor { width: .7cqw; height: 1.4cqw; background: #b7c1d9; }
+
+  .art-mynews { background: repeating-linear-gradient(130deg, #c8975450 0 1px, transparent 1px 5px), linear-gradient(125deg,#f3d599,#d7a464); }
+  .news-sheet { position: absolute; width: 57cqw; top: 8%; left: 24%; padding: 3cqw; transform: rotate(-7deg); background: #f8f5ed; border: 1px solid #c9ad85; box-shadow: 1.4cqw 2cqw 1px #e6d9bb, 1.5cqw 2.15cqw 1px #aa8b64, 3cqw 4cqw 5cqw #5f402a49; }
+  .news-header { font: bold 7cqw/.98 Georgia,serif; color: #30291f; letter-spacing: -.5cqw; }
+  .news-nav { display: flex; gap: 2.6cqw; margin: 1.5cqw 0; padding: .9cqw 0; border-block: 1px solid #bfb3a0; font-size: 1.4cqw; color: #6b594a; }
+  .news-nav b { color: #a74b29; }
+  .news-feature { position: relative; height: 15cqw; overflow: hidden; background: linear-gradient(#edbc8e,#efd9a8); }
+  .sun { position: absolute; width: 6cqw; height: 6cqw; border-radius: 50%; background: #fff0c1; top: 12%; right: 18%; }
+  .ridgeline { position: absolute; inset: 0; top: 14%; background: linear-gradient(20deg,#6e7c72,#aeac91); clip-path: polygon(0 60%, 20% 27%, 40% 72%, 69% 3%, 81% 35%, 100% 7%, 100% 100%, 0 100%); }
+  .ridgeline.front { z-index: 1; top: 39%; background: linear-gradient(0deg,#40564c,#69816b); clip-path: polygon(0 75%, 18% 19%, 33% 44%, 49% 18%, 71% 75%, 96% 28%, 100% 38%, 100% 100%, 0 100%); }
+  .news-headline { margin-top: 1.5cqw; }
+  .news-headline small { display: block; font-size: 1.35cqw; color: #995133; }
+  .news-headline strong { display: block; margin: .4cqw 0 1cqw; font: bold 3.8cqw/1 Georgia,serif; color: #30291f; }
+  .news-headline i { display: block; width: 86%; height: .35cqw; margin-top: .55cqw; background: #bdb1a1; }
+  .news-headline i:last-child { width: 61%; }
+
+  .art-fullmoon { background: radial-gradient(ellipse at 29% 24%, #d3ddf0 1%, transparent 48%), linear-gradient(125deg,#a8b7d1,#7085a8); }
+  .art-fullmoon::before { content: ''; position: absolute; width: 45cqw; height: 45cqw; top: -17cqw; left: 50%; border-radius: 50%; background: radial-gradient(circle at 30% 25%,#e0e5f1,#bcc8df 55%,#8c9fbf); box-shadow: 1cqw 2.5cqw 5cqw #4e638838; }
+  .moon-chat { position: absolute; width: 63cqw; left: 19%; top: 19%; padding: 2.4cqw; border-radius: 2.7cqw; border: 1px solid #6b7991; background: linear-gradient(140deg,#333d52,#20283b); color: white; box-shadow: 1.5cqw 2.7cqw 4.7cqw #38486360; transform: rotate(-5deg); }
+  .moon-heading { display: flex; align-items: center; gap: 1.35cqw; }
+  .moon-heading i { width: 3.1cqw; height: 3.1cqw; border-radius: 50%; background: radial-gradient(at 25% 30%, #e1e9ff 9%,#afbddd 57%,#657594); }
+  .moon-heading b { font-size: 2.4cqw; }
+  .moon-heading > span { margin-left: auto; font-size: 1.8cqw; color: #c5cbda; }
+  .moon-body { display: grid; gap: 1.35cqw; margin: 2.8cqw 0; }
+  .moon-body p { margin: 0; width: fit-content; max-width: 90%; padding: 1.4cqw 1.8cqw; border-radius: 2.5cqw; color: #f0f3ff; font-size: 2cqw; }
+  .moon-body p:first-child { margin-left: auto; background: #637599; }
+  .moon-body p:nth-child(2) { background: #434e65; }
+  .moon-body p span { color: #c3d0ff; }
+  .moon-input { display: flex; align-items: center; justify-content: space-between; padding: .8cqw .9cqw .8cqw 1.8cqw; border: 1px solid #748099; border-radius: 4cqw; color: #c3ccde; font-size: 1.7cqw; }
+  .moon-input b { display: grid; place-items: center; width: 3cqw; height: 3cqw; border-radius: 50%; background: #b2c2e0; color: #27324a; font-size: 2cqw; }
+</style>

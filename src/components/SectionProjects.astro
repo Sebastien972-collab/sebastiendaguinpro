@@ -1,10 +1,54 @@
 ---
 import c from "../content.json";
+import ProjectArt from "./ProjectArt.astro";
+import Icon from "./Icon.astro";
+const filters = [
+  { label: "Tous", value: "all" },
+  { label: "Professionnels", value: "Professionnel" },
+  { label: "Personnels", value: "Personnel" },
+];
 ---
-<section id="projects" aria-labelledby="projects-h">
-  <h2 class="h2" id="projects-h" data-in="down">{c.projects.heading}</h2>
-  <p class="lead" data-in="up">{c.projects.lead}</p>
-  <div class="cats" data-cats>
-    {c.projects.items.map((p) => (<a class="cat ph" href="#contact" data-in="up"><img src={"/" + p.image} width="1200" height="800" alt={p.alt} loading="lazy" draggable="false"><span>{p.title}</span><em aria-hidden="true">→</em></a>))}
+<section class="projects section-rule" id="projets" aria-labelledby="projets-titre">
+  <div class="container">
+    <div class="section-top">
+      <h2 class="section-title" id="projets-titre">Mes projets<span>.</span></h2>
+      <div class="filters" role="group" aria-label="Filtrer les projets" data-filters hidden>
+        {filters.map(({label, value}, index) => <button type="button" data-filter={value} aria-pressed={index === 0} aria-controls="liste-projets">{label}</button>)}
+      </div>
+    </div>
+    <p class="visually-hidden" data-filter-status role="status"></p>
+    <div class="project-grid" id="liste-projets">
+      {c.projects.map((p) => (
+        <article class="project-card" data-category={p.category}>
+          <a href={`/projets/${p.slug}/`} aria-labelledby={`nom-${p.slug}`}>
+            <div class="card-art"><ProjectArt slug={p.slug} /></div>
+            <div class="card-meta"><span class:list={["category-dot", { personal: p.category === "Personnel" }]}></span>{p.category} <span aria-hidden="true">/</span> {p.client}</div>
+            <div class="card-heading"><h3 id={`nom-${p.slug}`}>{p.name}</h3><span class="card-arrow"><Icon name="arrow-up-right" /></span></div>
+            <p class="card-summary">{p.summary}</p>
+          </a>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
+<script>
+  const filters = document.querySelector<HTMLElement>("[data-filters]");
+  if (filters) {
+    const buttons = filters.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    const cards = document.querySelectorAll<HTMLElement>("#liste-projets [data-category]");
+    const status = document.querySelector<HTMLElement>("[data-filter-status]");
+    filters.hidden = false;
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        let visible = 0;
+        cards.forEach((card) => {
+          card.hidden = selected !== "all" && selected !== card.dataset.category;
+          if (!card.hidden) visible++;
+        });
+        if (status) status.textContent = `${visible} projets affichés.`;
+      });
+    });
+  }
+</script>

@@ -1,0 +1,80 @@
+---
+import Base from "../../layouts/Base.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import SectionFooter from "../../components/SectionFooter.astro";
+import ProjectArt from "../../components/ProjectArt.astro";
+import content from "../../content.json";
+
+export function getStaticPaths() {
+  return content.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const category = project.category === "Professionnel" ? "Projet professionnel" : "Projet personnel";
+---
+<Base title={`${project.name} — Sébastien Daguin`} description={project.summary}>
+  <SectionHeader />
+  <main class="project-page" id="contenu">
+    <div class="container">
+      <a class="back-link" href="/#projets"><span aria-hidden="true">←</span> Tous les projets</a>
+      <div class="project-intro">
+        <div>
+          <p class="eyebrow">{category}</p>
+          <h1>{project.name}</h1>
+          <p class="attribution">{project.client}</p>
+          <p class="summary">{project.summary}</p>
+          <a class="button button-primary" href={project.link.href}>{project.link.label} <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="project-visual"><ProjectArt slug={project.slug} /></div>
+      </div>
+      <div class="project-details">
+        <div class="story">
+          <section aria-labelledby="context-heading">
+            <h2 id="context-heading">Le projet</h2>
+            <p>{project.purpose}</p>
+          </section>
+          <section aria-labelledby="contributions-heading">
+            <h2 id="contributions-heading">Mes contributions</h2>
+            <ul class="contributions">
+              {project.contributions.map((contribution) => <li>{contribution}</li>)}
+            </ul>
+          </section>
+        </div>
+        <aside aria-labelledby="stack-heading">
+          <h2 id="stack-heading">Technologies</h2>
+          <ul class="stack">{project.stack.map((technology) => <li>{technology}</li>)}</ul>
+        </aside>
+      </div>
+      <a class="back-link back-bottom" href="/#projets"><span aria-hidden="true">←</span> Revenir aux projets</a>
+    </div>
+  </main>
+  <SectionFooter />
+</Base>
+<style>
+  .project-page { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(4rem, 8vw, 7rem); }
+  .back-link { display: inline-flex; align-items: center; gap: .6rem; color: #58544f; font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .back-link:hover { color: #a83b22; }
+  .project-intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2rem, 5vw, 4.5rem); }
+  h1 { margin: .25em 0 .1em; font-size: clamp(3rem, 6.5vw, 6.75rem); line-height: .96; letter-spacing: -.075em; overflow-wrap: anywhere; }
+  .attribution { color: #645e56; font-weight: 600; }
+  .summary { max-width: 39ch; margin: 1.5rem 0; font-size: clamp(1.05rem, 1.45vw, 1.25rem); line-height: 1.55; }
+  .project-visual { position: relative; display: grid; aspect-ratio: 1.6; overflow: hidden; border-radius: 12px; min-width: 0; }
+  .project-details { display: grid; grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr); gap: clamp(2rem, 8vw, 7rem); border-top: 1px solid #d5d0c7; padding: clamp(2.5rem, 6vw, 5rem) 0; }
+  .project-details h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.15; letter-spacing: -.05em; }
+  .story section + section { margin-top: 2.75rem; }
+  .story p, .contributions { max-width: 66ch; color: #514d47; line-height: 1.7; }
+  .contributions { margin: 0; padding-left: 1.15em; list-style: disc; }
+  .contributions li + li { margin-top: .65rem; }
+  .contributions li::marker { color: #a83b22; }
+  .stack { list-style: none; margin: 0; padding: 0; }
+  .stack li { padding: .6rem 0; border-bottom: 1px solid #d5d0c7; }
+  .stack li:first-child { padding-top: 0; }
+  .back-bottom { border-bottom: 1px solid currentColor; padding-bottom: .2rem; }
+  @media (max-width: 740px) {
+    .project-intro, .project-details { grid-template-columns: minmax(0, 1fr); }
+    .project-visual { aspect-ratio: 1.65; }
+  }
+</style>
